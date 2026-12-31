@@ -1,80 +1,64 @@
+
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STAR VIBE</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#000;color:#fff;padding-bottom:95px}.top{position:fixed;top:0;left:0;right:0;background:#000;z-index:20;padding:10px;text-align:center;border-bottom:1px solid #222}.top b{color:#ffcc00;font-size:22px}.tabs{display:flex;justify-content:center;gap:30px;margin-top:6px}.tabs span{color:#aaa;font-size:16px;cursor:pointer;padding-bottom:4px}.tabs .on{color:#fff;border-bottom:3px solid #ffcc00;font-weight:bold}.page{display:none;padding:78px 10px 10px;max-width:480px;margin:auto}.page.on{display:block}.card{background:#111;border-radius:16px;overflow:hidden;margin-bottom:16px;border:1px solid #222}video{width:100%;height:430px;object-fit:cover;background:#000;display:block}.info{padding:12px}.btn{background:#ffcc00;color:#000;border:none;padding:13px;border-radius:10px;font-weight:bold;width:100%;margin-top:8px;cursor:pointer}.btn2{background:#222;color:#fff;border:1px solid #444;padding:10px;border-radius:10px;width:100%;margin-top:6px;cursor:pointer}input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none;background:#222;color:#fff}.box{background:#111;padding:16px;border-radius:16px;margin-bottom:14px;border:1px solid #222}.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;align-items:center;padding:10px;border-top:1px solid #333}.nav div{text-align:center;cursor:pointer;font-size:12px}.nav .on{color:#ffcc00}.plus{background:#ffcc00;color:#000;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin-top:-28px;border:3px solid #000}.avatar{width:72px;height:72px;border-radius:50%;background:#ffcc00;color:#000;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.grid video{height:150px;border-radius:10px}.friend{display:flex;align-items:center;gap:10px;background:#1a1a1a;padding:10px;border-radius:12px;margin-bottom:8px}.friend .av{width:44px;height:44px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;font-size:20px}.small{font-size:13px;color:#aaa}</style></head><body>
-<div class="top"><b>⭐ STAR VIBE ⭐</b><div class="tabs" id="homeTabs"><span class="on" onclick="setTab('pourtoi',this)">Pour toi</span><span onclick="setTab('suivis',this)">Suivis</span></div></div>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes Vidéos</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial;background:#111;color:white;text-align:center;padding:20px}
+button{background:#25D366;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:18px;cursor:pointer;margin:10px}
+input{padding:10px;margin:10px}
+video{width:100%;max-width:400px;border-radius:10px;margin:10px}
+.card{background:#222;padding:15px;border-radius:15px;margin:15px auto;max-width:450px}
+</style>
+</head>
+<body>
+<h1>🎬 Mes Vidéos</h1>
+<p>Upload et partage sur WhatsApp</p>
 
-<!-- ACCUEIL -->
-<div id="accueil" class="page on"><div id="feedList"></div></div>
+<input type="file" id="fileInput" accept="video/*">
+<br>
+<button onclick="upload()">📤 UPLOADER LA VIDÉO</button>
+<p id="status"></p>
 
-<!-- AMIS -->
-<div id="amis" class="page">
-<div class="box"><h3>👥 AMIS</h3><p class="small">Trouve des amis, suis-les, ils te suivent. Leurs vidéos apparaissent dans "Suivis".</p><input id="searchFriend" placeholder="Cherche un ami ex: Awa..."><button class="btn2" onclick="searchFriend()">RECHERCHER</button></div>
-<div class="box"><h3>Personnes à suivre</h3><div id="friendList"></div></div>
-<div class="box"><h3>Mes amis (<span id="friendCount">0</span>)</h3><div id="myFriends"></div></div>
-</div>
-
-<!-- PLUS - POSTER -->
-<div id="plus" class="page">
-<div class="box"><h2>➕ POSTER UNE VIDÉO</h2><p class="small">2 choix : filme maintenant OU prends une vidéo déjà dans ton téléphone.</p>
-<button class="btn" onclick="document.getElementById('camInput').click()">📹 FILMER UNE VIDÉO MAINTENANT</button>
-<input type="file" id="camInput" accept="video/*" capture="user" style="display:none" onchange="previewVideo(this)">
-<button class="btn2" onclick="document.getElementById('galInput').click()">🖼️ CHOISIR UNE VIDÉO DANS MON TÉLÉPHONE</button>
-<input type="file" id="galInput" accept="video/*" style="display:none" onchange="previewVideo(this)">
-<div id="previewBox" style="display:none;margin-top:10px"><video id="previewVid" controls style="height:280px;border-radius:12px"></video><input id="vidTitle" placeholder="Titre de ta vidéo ex: Je chante pour vous"><input id="vidName" placeholder="Ton nom d'artiste"><button class="btn" onclick="publishVideo()">PUBLIER ⭐</button></div>
-</div>
-<div class="box"><h3>📜 RÈGLES</h3><p class="small">✅ Ta vidéo t'appartient<br>❌ Pas de violence, pas de sexe, pas d'insultes<br>❌ Pas de vidéo volée</p></div>
-</div>
-
-<!-- PROFIL - QUE LE PROFIL -->
-<div id="profil" class="page">
-<div class="box"><div style="display:flex;gap:12px;align-items:center"><div class="avatar">⭐</div><div><b id="pName" style="font-size:20px">nouveau_star</b><p class="small" style="margin:2px 0">@nouveau_star • Abomey-Calavi, Bénin</p><p style="margin:2px 0">⭐ Nouvelle étoile à suivre</p></div></div>
-<div style="display:flex;justify-content:space-around;margin-top:14px;text-align:center"><div><b id="pVid">0</b><br><span class="small">Vidéos</span></div><div><b id="pAmis">0</b><br><span class="small">Amis</span></div><div><b id="pLikes">0</b><br><span class="small">Likes</span></div><div><b>100</b><br><span class="small">Étoiles</span></div></div>
-<button class="btn2" onclick="editProfile()">MODIFIER MON PROFIL</button><button class="btn2" onclick="showSettings()">⚙️ PARAMÈTRES DE MON COMPTE</button></div>
-<div class="box" id="settingsBox" style="display:none"><h3>⚙️ MON COMPTE</h3><p class="small">Nom: <span id="sName">nouveau_star</span><br>Téléphone: +229 ...<br>Pays: Bénin<br>Langue: Français<br>Notifications: ON<br>Compte créé: 2026</p><button class="btn2" onclick="alert('Conditions: Respect, pas de violence, pas de sexe, pas de vol. Age 13 ans min. Cadeaux 5€ = 50 pièces.')">Voir Conditions</button><button class="btn2" onclick="alert('Confidentialité: On ne partage jamais ton téléphone. Tes vidéos sont publiques.')">Voir Confidentialité</button></div>
-<div class="box"><h3>🎬 MES VIDÉOS</h3><div class="grid" id="myGrid"></div><p class="small" id="noVid">Pas encore de vidéo. Appuie sur + pour poster.</p></div>
-</div>
-
-<div class="nav"><div class="on" onclick="nav('accueil',this)">🏠<br>Accueil</div><div onclick="nav('amis',this)">👥<br>Amis</div><div class="plus" onclick="nav('plus',this)">+</div><div onclick="nav('profil',this)">👤<br>Profil</div></div>
+<div id="list"></div>
 
 <script>
-let videos=[
-{name:'Karim Benali',title:'Je chante pour vous ⭐',url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',likes:96000,comments:['Super voix !'],mine:false},
-{name:'Awa Diallo',title:'Nouvelle danse 🔥',url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',likes:45000,comments:['Trop forte !'],mine:false},
-{name:'Moussa Star',title:'Mon nouveau son 🎤',url:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',likes:12000,comments:[],mine:false},
-];
-let friends=['Karim Benali','Awa Diallo','Moussa Star','Léa Chante'];
-let myFriends=[];
-let currentTab='pourtoi';
-let pendingUrl='';
-let saved=JSON.parse(localStorage.getItem('sv_final_videos')||'[]');
-if(saved.length>0) videos=saved;
-let savedFriends=JSON.parse(localStorage.getItem('sv_friends')||'[]');
-if(savedFriends.length>0) myFriends=savedFriends;
-function save(){localStorage.setItem('sv_final_videos',JSON.stringify(videos));localStorage.setItem('sv_friends',JSON.stringify(myFriends));}
-function setTab(t,el){currentTab=t;document.querySelectorAll('#homeTabs span').forEach(s=>s.classList.remove('on'));el.classList.add('on');renderFeed();}
-function nav(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.nav div').forEach(d=>d.classList.remove('on'));if(el) el.classList.add('on');if(id=='profil') renderProfile();if(id=='amis') renderFriends();if(id=='accueil') renderFeed();window.scrollTo(0,0);}
-function renderFeed(){
-let list=currentTab=='pourtoi'?videos:videos.filter(v=>myFriends.includes(v.name)||v.mine);
-if(list.length==0){document.getElementById('feedList').innerHTML='<div class="box"><p>Pas encore de vidéo dans Suivis. Va dans Amis et suis quelqu\'un ! 👥</p></div>';return;}
-document.getElementById('feedList').innerHTML=list.map((v)=>{
-let idx=videos.indexOf(v);
-return '<div class="card"><video controls autoplay muted loop playsinline src="'+v.url+'"></video><div class="info"><b>@'+v.name+'</b> ⭐ <button style="background:#ffcc00;border:none;padding:5px 10px;border-radius:20px;font-weight:bold" onclick="follow(\''+v.name+'\')">+ Suivre</button><p>'+v.title+'</p><button class="btn2" onclick="like('+idx+')">❤️ Like ('+v.likes+')</button> <button class="btn2" onclick="gift()">🎁 Cadeau 5€</button><div><input id="c'+idx+'" placeholder="Écris un commentaire..."><button class="btn2" onclick="comment('+idx+')">Envoyer</button></div><div>'+v.comments.map(c=>'<div style="background:#222;padding:8px;border-radius:10px;margin:5px 0">'+c+'</div>').join('')+'</div></div></div>';
-}).join('');
+const supabaseUrl = 'https://eptcyzwngkydqzaxkqyr.supabase.co';
+const supabaseKey = 'sb_publishable_zzCsr9A8NFvu8eV-Mf31pg_RcugfyZf';
+const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+async function upload(){
+  const file = document.getElementById('fileInput').files[0];
+  if(!file){ alert('Choisis une vidéo d’abord !'); return; }
+  document.getElementById('status').innerText = 'Upload en cours... attends...';
+  const fileName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g,'_');
+  const { error } = await supabase.storage.from('Videos').upload(fileName, file);
+  if(error){ alert('Erreur: ' + error.message); return; }
+  document.getElementById('status').innerText = '✅ Vidéo uploadée !';
+  loadVideos();
 }
-function renderFriends(){
-document.getElementById('friendList').innerHTML=friends.map(f=>'<div class="friend"><div class="av">👤</div><div style="flex:1"><b>'+f+'</b><br><span class="small">Chanteur • Bénin</span></div><button style="background:#ffcc00;border:none;padding:8px 12px;border-radius:20px;font-weight:bold" onclick="follow(\''+f+'\')">+ Suivre</button></div>').join('');
-document.getElementById('myFriends').innerHTML=myFriends.length==0?'<p class="small">Pas encore d\'ami. Suis quelqu\'un !</p>':myFriends.map(f=>'<div class="friend"><div class="av">👤</div><div style="flex:1"><b>'+f+'</b><br><span class="small">Ami ✅</span></div><button style="background:#222;color:#fff;border:1px solid #444;padding:8px;border-radius:20px" onclick="unfollow(\''+f+'\')">Ne plus suivre</button></div>').join('');
-document.getElementById('friendCount').innerText=myFriends.length;
+
+async function loadVideos(){
+  const { data } = await supabase.storage.from('Videos').list('', {limit: 100, sortBy:{column:'created_at', order:'desc'}});
+  const div = document.getElementById('list');
+  div.innerHTML = '';
+  if(!data) return;
+  for(let f of data){
+    const { data: urlData } = supabase.storage.from('Videos').getPublicUrl(f.name);
+    const url = urlData.publicUrl;
+    div.innerHTML += `
+    <div class="card">
+      <video src="${url}" controls></video>
+      <br>
+      <button onclick="window.open('https://wa.me/?text='+encodeURIComponent('Regarde ma vidéo 🎬 '+ '${url}'))">📲 Partager sur WhatsApp</button>
+      <br><button onclick="navigator.clipboard.writeText('${url}');alert('Lien copié !')">🔗 Copier le lien</button>
+    </div>`;
+  }
 }
-function follow(name){if(!myFriends.includes(name)){myFriends.push(name);save();renderFriends();renderFeed();alert('Tu suis maintenant '+name+' ! Son profil va apparaître dans Suivis ✅');}else{alert('Tu suis déjà '+name);}}
-function unfollow(name){myFriends=myFriends.filter(f=>f!==name);save();renderFriends();renderFeed();}
-function searchFriend(){let q=document.getElementById('searchFriend').value.toLowerCase();let found=friends.filter(f=>f.toLowerCase().includes(q));if(found.length>0){alert('Trouvé: '+found.join(', '));}else{alert('Pas trouvé. Essaie Karim, Awa, Moussa...');}}
-function like(i){videos[i].likes++;save();renderFeed();}
-function gift(){alert('Merci ! Cadeau 5€ envoyé ! 🎁 +50 pièces');}
-function comment(i){let inp=document.getElementById('c'+i);if(inp.value){videos[i].comments.push('👤 Toi: '+inp.value);inp.value='';save();renderFeed();}}
-function previewVideo(input){let f=input.files[0];if(f){pendingUrl=URL.createObjectURL(f);document.getElementById('previewBox').style.display='block';document.getElementById('previewVid').src=pendingUrl;}}
-function publishVideo(){let t=document.getElementById('vidTitle').value||'Ma nouvelle vidéo';let n=document.getElementById('vidName').value||'nouveau_star';if(!pendingUrl){alert('Choisis d\'abord une vidéo !');return;}videos.unshift({name:n,title:t,url:pendingUrl,likes:0,comments:[],mine:true});save();pendingUrl='';document.getElementById('previewBox').style.display='none';alert('Vidéo publiée ! 🎉');nav('accueil',document.querySelector('.nav div'));renderFeed();}
-function renderProfile(){let mine=videos.filter(v=>v.mine);document.getElementById('pVid').innerText=videos.length;document.getElementById('pAmis').innerText=myFriends.length;document.getElementById('pLikes').innerText=videos.reduce((a,v)=>a+v.likes,0);document.getElementById('myGrid').innerHTML=videos.slice(0,9).map(v=>'<video controls muted loop playsinline src="'+v.url+'"></video>').join('');document.getElementById('noVid').style.display=videos.length==0?'block':'none';}
-function editProfile(){let n=prompt('Ton nouveau nom d\'artiste ?', 'nouveau_star');if(n){document.getElementById('pName').innerText=n;document.getElementById('sName').innerText=n;}}
-function showSettings(){let b=document.getElementById('settingsBox');b.style.display=b.style.display=='none'?'block':'none';}
-renderFeed();renderFriends();renderProfile();
-</script></body></html>
+loadVideos();
+</script>
+</body>
+</html>
