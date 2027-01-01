@@ -22,6 +22,7 @@ body{background:black;color:white;padding-bottom:80px}
 #login input{padding:13px;border-radius:10px;border:none;margin-top:12px;width:100%;color:black}
 </style>
 </head>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <body>
   <div id="login">
 <h1 style="font-size:35px">⭐ STAR<span style="color:#EC4899">VIBE</span></h1>
@@ -71,17 +72,37 @@ document.getElementById('page-moi').style.display = p=='moi' ? 'block' : 'none';
 window.scrollTo(0,0);
 }
 function publier(){
+  const SUPABASE_URL = "https://jnbhljjfryxxcjukuoso.supabase.co";
+const SUPABASE_KEY = "COLLE_TA_CLE_sb_publishable_ICI";
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+async function publier(){
 var f=document.getElementById('fileInput').files[0];
 var t=document.getElementById('titreVideo').value || 'Ma vidéo StarVibe';
 if(!f){document.getElementById('msg').innerText='Choisis d’abord une vidéo !';return;}
-var url=URL.createObjectURL(f);
+document.getElementById('msg').innerText='⏳ Envoi sur le serveur...';
+var nom = Date.now() + '_' + f.name;
+var up = await sb.storage.from('videos').upload(nom, f);
+if(up.error){document.getElementById('msg').innerText='Erreur: '+up.error.message;return;}
+var pub = sb.storage.from('videos').getPublicUrl(nom);
 var div=document.createElement('div');
 div.className='video-box';
-div.innerHTML='<video src="'+url+'" controls autoplay loop></video><h3>'+t+'</h3><p>@starvibe ⭐</p>';
+div.innerHTML='<video src="'+pub.data.publicUrl+'" controls></video><h3>'+t+'</h3><p>@'+(localStorage.getItem('star_pseudo')||'starvibe')+' ⭐</p>';
 document.getElementById('feed').prepend(div);
-document.getElementById('msg').innerText='✅ Publié ! Va sur Accueil !';
+document.getElementById('msg').innerText='✅ Publié sur le serveur ! Ça va rester !';
 setTimeout(function(){showPage('accueil');},800);
 }
+async function chargerVideos(){
+var res = await sb.storage.from('videos').list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});
+if(!res.data) return;
+res.data.forEach(function(file){
+var pub = sb.storage.from('videos').getPublicUrl(file.name);
+var div=document.createElement('div');
+div.className='video-box';
+div.innerHTML='<video src="'+pub.data.publicUrl+'" controls></video><h3>'+file.name+'</h3><p>@starvibe ⭐</p>';
+document.getElementById('feed').appendChild(div);
+});
+}
+chargerVideos();
 </script>
 <script>
 function entrer(){
