@@ -96,4 +96,16 @@ function showPage(page){
   }
 }
 </script>
+</body><script>
+function showPage(page){
+  document.getElementById('page-decouvrir').style.display='none';
+  document.getElementById('page-publier').style.display='none';
+  document.getElementById('page-boite').style.display='none';
+  document.getElementById('page-moi').style.display='none';
+  if(page!='accueil'){
+    document.getElementById('page-'+page).style.display='block';
+    window.scrollTo(0,0);
+  }
+}
+</script>
 </body>
