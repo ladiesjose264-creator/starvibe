@@ -18,10 +18,18 @@ body{background:black;color:white;padding-bottom:80px}
 .page input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:15px}
 .btn{background:#7C3AED;color:white;border:none;padding:13px 25px;border-radius:10px;margin-top:15px;width:100%}
 .bar{position:fixed;bottom:0;left:0;right:0;background:black;display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px 0;z-index:100;border-top:1px solid #333}
-.bar button{background:none;border:none;color:white;font-size:11px;cursor:pointer}.star{width:55px;height:55px;background:linear-gradient(45deg,#7C3AED,#EC4899,#F59E0B);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:white;border:3px solid white;margin-top:-25px}
+.bar button{background:none;border:none;color:white;font-size:11px;cursor:pointer}.star{width:55px;height:55px;background:linear-gradient(45deg,#7C3AED,#EC4899,#F59E0B);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:white;border:3px solid white;margin-top:-25px}#login{position:fixed;top:0;left:0;right:0;bottom:0;background:black;z-index:200;display:flex;flex-direction:column;justify-content:center;padding:25px;text-align:center}
+#login input{padding:13px;border-radius:10px;border:none;margin-top:12px;width:100%;color:black}
 </style>
 </head>
 <body>
+  <div id="login">
+<h1 style="font-size:35px">⭐ STAR<span style="color:#EC4899">VIBE</span></h1>
+<p style="margin-top:10px;color:#ccc">Crée ton compte pour entrer</p>
+<input id="pseudo" placeholder="Ton pseudo, ex: @jose">
+<input id="mdp" type="password" placeholder="Ton mot de passe">
+<button class="btn" onclick="entrer()">Entrer dans StarVibe ⭐</button>
+  </div>
 <div class="top">⭐ STAR<span>VIBE</span></div>
 <div id="accueil"><div class="feed" id="feed"><div class="video-box"><h3>⭐ Bienvenue sur StarVibe !</h3><p>Publie ta première vidéo avec le bouton ⭐+ en bas</p><p style="font-size:50px;margin-top:20px">🎬</p></div></div></div>
 <div id="page-decouvrir" class="page">
@@ -75,5 +83,15 @@ document.getElementById('msg').innerText='✅ Publié ! Va sur Accueil !';
 setTimeout(function(){showPage('accueil');},800);
 }
 </script>
-</body>
+<script>
+function entrer(){
+var p=document.getElementById('pseudo').value;
+if(!p){alert('Mets ton pseudo d’abord !');return;}
+localStorage.setItem('star_pseudo',p);
+document.getElementById('login').style.display='none';
+}
+if(localStorage.getItem('star_pseudo')){
+document.getElementById('login').style.display='none';
+}
+</script></body>
 </html>
