@@ -51,15 +51,49 @@ async function loadVideos(){
   }
 }
 loadVideos();
-</script><!-- BARRE TIKTOK -->
+<!-- BARRE STARVIBE -->
 <div style="position:fixed; bottom:0; left:0; right:0; background:black; display:flex; justify-content:space-around; align-items:center; padding:8px 0 12px 0; z-index:100;">
-  <a href="#" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px;">🏠<br>Accueil</a>
-  <a href="#" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px;">🔍<br>Découvrir</a>
-  <div style="width:48px; height:30px; background:white; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:22px; color:black; font-weight:bold; border-left:3px solid #25F4EE; border-right:3px solid #FE2C55;">+</div>
-  <a href="#" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px;">💬<br>Boîte</a>
-  <a href="#" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px;">👤<br>Moi</a>
+  <a onclick="showPage('accueil')" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px; cursor:pointer;">🏠<br>Accueil</a>
+  <a onclick="showPage('decouvrir')" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px; cursor:pointer;">🔍<br>Découvrir</a>
+  <div onclick="showPage('publier')" style="width:55px; height:55px; background:linear-gradient(45deg,#7C3AED,#EC4899,#F59E0B); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; color:white; font-weight:bold; cursor:pointer; box-shadow:0 4px 15px rgba(124,58,237,0.5); margin-top:-25px; border:3px solid white;">⭐+</div>
+  <a onclick="showPage('boite')" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px; cursor:pointer;">💬<br>Boîte</a>
+  <a onclick="showPage('moi')" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px; cursor:pointer;">👤<br>Moi</a>
 </div>
-<div style="height:60px;"></div>
-</body>
 
-</html>
+<div id="page-decouvrir" style="display:none; padding:20px; padding-bottom:80px; background:white; min-height:100vh; position:fixed; top:0; left:0; right:0; z-index:90;">
+  <h2>🔍 Découvrir</h2>
+  <input placeholder="Rechercher..." style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd;">
+  <p style="margin-top:20px;">🔥 Tendances<br>#dance #musique #fun #starvibe</p>
+</div>
+
+<div id="page-publier" style="display:none; padding:20px; padding-bottom:80px; background:white; min-height:100vh; position:fixed; top:0; left:0; right:0; z-index:90; text-align:center;">
+  <h2>⭐ Publier</h2>
+  <p>Choisis une vidéo à publier</p>
+  <input type="file" accept="video/*" style="margin-top:20px;">
+  <br><br><button style="background:#7C3AED; color:white; border:none; padding:12px 30px; border-radius:10px;">Publier</button>
+</div>
+
+<div id="page-boite" style="display:none; padding:20px; padding-bottom:80px; background:white; min-height:100vh; position:fixed; top:0; left:0; right:0; z-index:90;">
+  <h2>💬 Boîte de réception</h2>
+  <p>Pas encore de messages</p>
+</div>
+
+<div id="page-moi" style="display:none; padding:20px; padding-bottom:80px; background:white; min-height:100vh; position:fixed; top:0; left:0; right:0; z-index:90; text-align:center;">
+  <h2>👤 Mon Profil</h2>
+  <div style="width:80px; height:80px; background:#ddd; border-radius:50%; margin:10px auto; font-size:40px; line-height:80px;">👤</div>
+  <b>@starvibe</b><br><p>0 abonnés - 0 vidéos</p>
+</div>
+
+<script>
+function showPage(page){
+  document.getElementById('page-decouvrir').style.display='none';
+  document.getElementById('page-publier').style.display='none';
+  document.getElementById('page-boite').style.display='none';
+  document.getElementById('page-moi').style.display='none';
+  if(page!='accueil'){
+    document.getElementById('page-'+page).style.display='block';
+    window.scrollTo(0,0);
+  }
+}
+</script>
+</body>
