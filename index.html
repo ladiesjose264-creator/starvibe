@@ -3,98 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mes Vidéos</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>StarVibe</title>
 <style>
-body{font-family:Arial;background:#111;color:white;text-align:center;padding:20px}
-button{background:#25D366;color:white;border:none;padding:15px 25px;border-radius:10px;font-size:18px;margin:10px}
-video{width:100%;max-width:400px;border-radius:10px;margin:10px}
-.card{background:#222;padding:15px;border-radius:15px;margin:15px auto;max-width:450px}
-#status{color:yellow;font-size:18px}
-</style>
-</head>
-<body>
-<h1>🎬 Mes Vidéos</h1>
-<input type="file" id="fileInput" accept="video/*">
-<br>
-<button id="uploadBtn">📤 UPLOADER LA VIDÉO</button>
-<p id="status">En attente...</p>
-<div id="list"></div>
-<script>
-const supabaseUrl = 'https://jnbhljjfryxxcjukuoso.supabase.co';
-const supabaseKey = 'sb_publishable_zzCsr9A8NFvu8eV-Mf31pg_RcugfyZf';
-const client = window.supabase.createClient(supabaseUrl, supabaseKey);
-
-document.getElementById('uploadBtn').addEventListener('click', async () => {
-  document.getElementById('status').innerText = 'Bouton cliqué ! Je vérifie...';
-  const file = document.getElementById('fileInput').files[0];
-  if(!file){ document.getElementById('status').innerText = '❌ Choisis une vidéo d’abord !'; return; }
-  document.getElementById('status').innerText = 'Upload en cours... ' + file.name;
-  try{
-    const fileName = Date.now() + '_' + file.name.replace(/[^a-zA-Z0-9.]/g,'_');
-    const { error } = await client.storage.from('Videos').upload(fileName, file);
-    if(error){ document.getElementById('status').innerText = '❌ Erreur: ' + error.message; return; }
-    document.getElementById('status').innerText = '✅ Vidéo uploadée !';
-    loadVideos();
-  }catch(e){ document.getElementById('status').innerText = '❌ Erreur: ' + e.message; }
-});
-
-async function loadVideos(){
-  const { data } = await client.storage.from('Videos').list('', {limit:100, sortBy:{column:'created_at', order:'desc'}});
-  const div = document.getElementById('list');
-  div.innerHTML = '';
-  if(!data) return;
-  for(let f of data){
-    const { data: urlData } = client.storage.from('Videos').getPublicUrl(f.name);
-    const url = urlData.publicUrl;
-    div.innerHTML += `<div class="card"><video src="${url}" controls></video><br><button onclick="window.open('https://wa.me/?text='+encodeURIComponent('Regarde ma vidéo 🎬 '+ '${url}'))">📲 Partager sur WhatsApp</button><br><button onclick="navigator.clipboard.writeText('${url}');alert('Lien copié !')">🔗 Copier le lien</button></div>`;
-  }
-}
-loadVideos();
-<!-- BARRE STARVIBE -->
-<div style="position:fixed; bottom:0; left:0; right:0; background:black; display:flex; justify-content:space-around; align-items:center; padding:8px 0 12px 0; z-index:100;">
-  <a onclick="showPage('accueil')" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px; cursor:pointer;">🏠<br>Accueil</a>
-  <a onclick="showPage('decouvrir')" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px; cursor:pointer;">🔍<br>Découvrir</a>
-  <div onclick="showPage('publier')" style="width:55px; height:55px; background:linear-gradient(45deg,#7C3AED,#EC4899,#F59E0B); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; color:white; font-weight:bold; cursor:pointer; box-shadow:0 4px 15px rgba(124,58,237,0.5); margin-top:-25px; border:3px solid white;">⭐+</div>
-  <a onclick="showPage('boite')" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px; cursor:pointer;">💬<br>Boîte</a>
-  <a onclick="showPage('moi')" style="text-decoration:none; text-align:center; color:white; font-size:11px; width:60px; cursor:pointer;">👤<br>Moi</a>
-</div>
-
-<div id="page-decouvrir" style="display:none; padding:20px; padding-bottom:80px; background:white; min-height:100vh; position:fixed; top:0; left:0; right:0; z-index:90;">
-  <h2>🔍 Découvrir</h2>
-  <input placeholder="Rechercher..." style="width:100%; padding:12px; border-radius:10px; border:1px solid #ddd;">
-  <p style="margin-top:20px;">🔥 Tendances<br>#dance #musique #fun #starvibe</p>
-</div>
-
-<div id="page-publier" style="display:none; padding:20px; padding-bottom:80px; background:white; min-height:100vh; position:fixed; top:0; left:0; right:0; z-index:90; text-align:center;">
-  <h2>⭐ Publier</h2>
-  <p>Choisis une vidéo à publier</p>
-  <input type="file" accept="video/*" style="margin-top:20px;">
-  <br><br><button style="background:#7C3AED; color:white; border:none; padding:12px 30px; border-radius:10px;">Publier</button>
-</div>
-
-<div id="page-boite" style="display:none; padding:20px; padding-bottom:80px; background:white; min-height:100vh; position:fixed; top:0; left:0; right:0; z-index:90;">
-  <h2>💬 Boîte de réception</h2>
-  <p>Pas encore de messages</p>
-</div>
-
-<div id="page-moi" style="display:none; padding:20px; padding-bottom:80px; background:white; min-height:100vh; position:fixed; top:0; left:0; right:0; z-index:90; text-align:center;">
-  <h2>👤 Mon Profil</h2>
-  <div style="width:80px; height:80px; background:#ddd; border-radius:50%; margin:10px auto; font-size:40px; line-height:80px;">👤</div>
-  <b>@starvibe</b><br><p>0 abonnés - 0 vidéos</p>
-</div>
-
-<script>
-function showPage(page){
-  document.getElementById('page-decouvrir').style.display='none';
-  document.getElementById('page-publier').style.display='none';
-  document.getElementById('page-boite').style.display='none';
-  document.getElementById('page-moi').style.display='none';
-  if(page!='accueil'){
-    document.getElementById('page-'+page).style.display='block';
-    window.scrollTo(0,0);
-  }
-}
-</script>
-</body>
-</html>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:black;color:white;padding-bottom:80px}
+.top{position:fixed;top:0;left:0;right:0;background:black;text-align:center;padding:12px;z-index:50;font-weight:bold;font-size:20px}
+.top span{color:#EC4899}
+.feed{margin-top:50px}
+.video-box{height:calc(100vh - 130px);display:flex;flex-direction:column;justify-content:center;align-items:center;background:#111;margin:5px;border-radius:15px;padding:10px}
+.video-box video{width:100%;max-height:75%;border-radius:12px;background:black}
+.video-box h3{margin-top:10px}
+.video-box p{color:#ccc;font-size:13px}
+.page{display:none;padding:70px 20px 90px 20px;background:white;color:black;min-height:100vh;position:fixed;top:0;left:0;right:0;z-index:60}
+.page input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:15px}
+.btn{background:#7C3AED;color:white;border:none;padding:13px 25px;border-radius:10px;margin-top:15px;width:100%}
+.bar{position:fixed;bottom:0;left:0;right:0;background:black;display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px 0;z-index:100;border-top:1px solid #333}
+.bar button{background:none;border:none;color:white;font-size:11px;cursor:pointer}
+.star<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StarVibe</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:black;color:white;padding-bottom:80px}
+.top{position:fixed;top:0;left:0;right:0;background:black;text-align:center;padding:12px;z-index:50;font-weight:bold;font-size:20px}
+.top span{color:#EC4899}
+.feed{margin-top:50px}
+.video-box{height:calc(100vh - 130px);display:flex;flex-direction:column;justify-content:center;align-items:center;background:#111;margin:5px;border-radius:15px;padding:10px}
+.video-box video{width:100%;max-height:75%;border-radius:12px;background:black}
+.video-box h3{margin-top:10px}
+.video-box p{color:#ccc;font-size:13px}
+.page{display:none;padding:70px 20px 90px 20px;background:white;color:black;min-height:100vh;position:fixed;top:0;left:0;right:0;z-index:60}
+.page input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:15px}
+.btn{background:#7C3AED;color:white;border:none;padding:13px 25px;border-radius:10px;margin-top:15px;width:100%}
+.bar{position:fixed;bottom:0;left:0;right:0;background:black;display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px 0;z-index:100;border-top:1px solid #333}
+.bar button{background:none;border:none;color:white;font-size:11px;cursor:pointer}
+.star
