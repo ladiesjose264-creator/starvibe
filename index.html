@@ -18,26 +18,62 @@ body{background:black;color:white;padding-bottom:80px}
 .page input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:15px}
 .btn{background:#7C3AED;color:white;border:none;padding:13px 25px;border-radius:10px;margin-top:15px;width:100%}
 .bar{position:fixed;bottom:0;left:0;right:0;background:black;display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px 0;z-index:100;border-top:1px solid #333}
-.bar button{background:none;border:none;color:white;font-size:11px;cursor:pointer}
-.star<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StarVibe</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:black;color:white;padding-bottom:80px}
-.top{position:fixed;top:0;left:0;right:0;background:black;text-align:center;padding:12px;z-index:50;font-weight:bold;font-size:20px}
-.top span{color:#EC4899}
-.feed{margin-top:50px}
-.video-box{height:calc(100vh - 130px);display:flex;flex-direction:column;justify-content:center;align-items:center;background:#111;margin:5px;border-radius:15px;padding:10px}
-.video-box video{width:100%;max-height:75%;border-radius:12px;background:black}
-.video-box h3{margin-top:10px}
-.video-box p{color:#ccc;font-size:13px}
-.page{display:none;padding:70px 20px 90px 20px;background:white;color:black;min-height:100vh;position:fixed;top:0;left:0;right:0;z-index:60}
-.page input{width:100%;padding:12px;border-radius:10px;border:1px solid #ddd;margin-top:15px}
-.btn{background:#7C3AED;color:white;border:none;padding:13px 25px;border-radius:10px;margin-top:15px;width:100%}
-.bar{position:fixed;bottom:0;left:0;right:0;background:black;display:flex;justify-content:space-around;align-items:center;padding:8px 0 12px 0;z-index:100;border-top:1px solid #333}
-.bar button{background:none;border:none;color:white;font-size:11px;cursor:pointer}
-.star
+.bar button{background:none;border:none;color:white;font-size:11px;cursor:pointer}.star{width:55px;height:55px;background:linear-gradient(45deg,#7C3AED,#EC4899,#F59E0B);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:white;border:3px solid white;margin-top:-25px}
+</style>
+</head>
+<body>
+<div class="top">⭐ STAR<span>VIBE</span></div>
+<div id="accueil"><div class="feed" id="feed"><div class="video-box"><h3>⭐ Bienvenue sur StarVibe !</h3><p>Publie ta première vidéo avec le bouton ⭐+ en bas</p><p style="font-size:50px;margin-top:20px">🎬</p></div></div></div>
+<div id="page-decouvrir" class="page">
+<h2>🔍 Découvrir</h2>
+<input placeholder="Rechercher...">
+<p style="margin-top:20px">🔥 Tendances<br><br>#dance<br>#musique<br>#fun<br>#starvibe</p>
+</div>
+<div id="page-publier" class="page">
+<h2>⭐ Publier une vidéo</h2>
+<p>Choisis une vidéo dans ton téléphone :</p>
+<input type="file" id="fileInput" accept="video/*">
+<input id="titreVideo" placeholder="Titre de ta vidéo...">
+<button class="btn" onclick="publier()">Publier sur StarVibe</button>
+<p id="msg" style="margin-top:10px;color:green"></p>
+</div>
+<div id="page-boite" class="page">
+<h2>💬 Boîte de réception</h2>
+<p style="margin-top:15px">Pas encore de messages</p>
+</div>
+<div id="page-moi" class="page" style="text-align:center">
+<h2>👤 Mon Profil</h2>
+<div style="width:80px;height:80px;background:#ddd;border-radius:50%;margin:15px auto;font-size:40px;line-height:80px">👤</div>
+<b>@starvibe</b><p>0 abonnés - 0 abonnements</p>
+</div>
+<div class="bar">
+<button onclick="showPage('accueil')">🏠<br>Accueil</button>
+<button onclick="showPage('decouvrir')">🔍<br>Découvrir</button>
+<div class="star" onclick="showPage('publier')">⭐+</div>
+<button onclick="showPage('boite')">💬<br>Boîte</button>
+<button onclick="showPage('moi')">👤<br>Moi</button>
+</div>
+<script>
+function showPage(p){
+document.getElementById('accueil').style.display = p=='accueil' ? 'block' : 'none';
+document.getElementById('page-decouvrir').style.display = p=='decouvrir' ? 'block' : 'none';
+document.getElementById('page-publier').style.display = p=='publier' ? 'block' : 'none';
+document.getElementById('page-boite').style.display = p=='boite' ? 'block' : 'none';
+document.getElementById('page-moi').style.display = p=='moi' ? 'block' : 'none';
+window.scrollTo(0,0);
+}
+function publier(){
+var f=document.getElementById('fileInput').files[0];
+var t=document.getElementById('titreVideo').value || 'Ma vidéo StarVibe';
+if(!f){document.getElementById('msg').innerText='Choisis d’abord une vidéo !';return;}
+var url=URL.createObjectURL(f);
+var div=document.createElement('div');
+div.className='video-box';
+div.innerHTML='<video src="'+url+'" controls autoplay loop></video><h3>'+t+'</h3><p>@starvibe ⭐</p>';
+document.getElementById('feed').prepend(div);
+document.getElementById('msg').innerText='✅ Publié ! Va sur Accueil !';
+setTimeout(function(){showPage('accueil');},800);
+}
+</script>
+</body>
+</html>
